@@ -1,0 +1,12 @@
+# Used by tests annotated with @ActiveProfiles("test").
+# Needs a local PostgreSQL with a ledger_test_db database (see README).
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/ledger_test_db}
+    username: ${DB_USERNAME:ledger_user}
+    password: ${DB_PASSWORD:ledger_pass}
+
+ledger:
+  outbox:
+    publisher:
+      enabled: false   # tests check the outbox rows; they don't need a running Kafka
